@@ -13,7 +13,7 @@ const DATASET = [
   { month: 'Dec', quarter: 'Q4', region: 'France', revenue: 142000, orders: 430, repeatRate: 65 }
 ];
 
-let role = 'CEO';
+let role = 'Strategy';
 
 const regionSelect = document.getElementById('regionSelect');
 const quarterSelect = document.getElementById('quarterSelect');
@@ -57,9 +57,9 @@ function renderDashboard() {
   document.getElementById('kpiTopShare').textContent = `${topShare}% of filtered revenue`;
 
   roleInsight.textContent =
-    role === 'CEO'
-      ? `CEO Insight: Focus capital on ${topRegion[0]} (${topShare}% share) and replicate Q4 seasonal expansion across high-retention markets.`
-      : `CMO Insight: Repeat customer retention averages ${avgRetention.toFixed(1)}% — prioritize loyalty campaigns in high-AOV segments.`;
+    role === 'Strategy'
+      ? `Strategy Insight: Focus capital on ${topRegion[0]} (${topShare}% share) and replicate Q4 seasonal expansion across high-retention markets.`
+      : `Marketing Insight: Repeat customer retention averages ${avgRetention.toFixed(1)}% — prioritize loyalty campaigns in high-AOV segments.`;
 
   renderTrendChart(rows);
   renderRegionBars(rankedRegions, totalRevenue);
@@ -119,7 +119,7 @@ function renderRegionBars(rankedRegions, totalRevenue) {
 }
 
 roleToggle.addEventListener('click', () => {
-  role = role === 'CEO' ? 'CMO' : 'CEO';
+  role = role === 'Strategy' ? 'Marketing' : 'Strategy';
   roleToggle.textContent = `View: ${role} Perspective`;
   renderDashboard();
 });
